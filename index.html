@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tres en raya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <div class="topbar">
+      <p class="eyebrow"><span aria-hidden="true">●</span> Un juego para dos</p>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Modo claro</button>
+    </div>
+    <h1>Tres en raya<span>.</span></h1>
+    <p class="subtitle">Dos jugadores <span aria-hidden="true">/</span> Una victoria</p>
+
+    <section class="game-card" aria-label="Partida de tres en raya">
+      <div class="mode-control">
+        <label for="game-mode">Modo de juego</label>
+        <select id="game-mode">
+          <option value="players">Jugador vs. Jugador</option>
+          <option value="computer">Jugador vs. Computador</option>
+        </select>
+      </div>
+
+      <div id="difficulty-control" class="mode-control" hidden>
+        <label for="difficulty">Dificultad</label>
+        <select id="difficulty">
+          <option value="easy">Fácil</option>
+          <option value="medium">Medio</option>
+          <option value="hard">Difícil</option>
+        </select>
+      </div>
+
+      <div class="scoreboard" aria-label="Marcador">
+        <div class="score score-x">
+          <span class="score-label">Jugador X</span>
+          <strong id="score-x">0</strong>
+        </div>
+        <div class="score score-draw">
+          <span class="score-label">Empates</span>
+          <strong id="score-draw">0</strong>
+        </div>
+        <div class="score score-o">
+          <span id="label-o" class="score-label">Jugador O</span>
+          <strong id="score-o">0</strong>
+        </div>
+      </div>
+
+      <div class="game-header">
+        <div>
+          <p class="status-label">PARTIDA LOCAL</p>
+          <p id="status" class="status" role="status" aria-live="polite">Turno de X</p>
+        </div>
+        <div class="players" aria-hidden="true">
+          <span class="player-x">X</span>
+          <span class="player-o">O</span>
+        </div>
+      </div>
+
+      <div class="board" aria-label="Tablero de tres en raya">
+        <button class="cell" type="button" data-index="0" aria-label="Fila 1, columna 1, vacía"></button>
+        <button class="cell" type="button" data-index="1" aria-label="Fila 1, columna 2, vacía"></button>
+        <button class="cell" type="button" data-index="2" aria-label="Fila 1, columna 3, vacía"></button>
+        <button class="cell" type="button" data-index="3" aria-label="Fila 2, columna 1, vacía"></button>
+        <button class="cell" type="button" data-index="4" aria-label="Fila 2, columna 2, vacía"></button>
+        <button class="cell" type="button" data-index="5" aria-label="Fila 2, columna 3, vacía"></button>
+        <button class="cell" type="button" data-index="6" aria-label="Fila 3, columna 1, vacía"></button>
+        <button class="cell" type="button" data-index="7" aria-label="Fila 3, columna 2, vacía"></button>
+        <button class="cell" type="button" data-index="8" aria-label="Fila 3, columna 3, vacía"></button>
+      </div>
+
+      <button id="restart" class="restart" type="button">Reiniciar partida</button>
+    </section>
+    <p class="footer">Hecho para jugar juntos</p>
+  </main>
+</body>
+</html>

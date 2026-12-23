@@ -1,0 +1,332 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --background: #090b19;
+  --surface: #11152b;
+  --cell: #191f3b;
+  --cell-hover: #232b50;
+  --border: #30375a;
+  --text: #f5f6ff;
+  --muted: #aab1d0;
+  --x: #47e5f4;
+  --o: #ff76be;
+  --accent: #aa91ff;
+  --win: #323465;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% 0%, #27204d 0%, transparent 58%), var(--background);
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+body.light {
+  color-scheme: light;
+  --background: #f4f2ff;
+  --surface: #fff;
+  --cell: #eeeffc;
+  --cell-hover: #e2e4fa;
+  --border: #d3d5eb;
+  --text: #202344;
+  --muted: #626985;
+  --x: #007b8e;
+  --o: #bd286f;
+  --accent: #6042b3;
+  --win: #ded8ff;
+  --shadow: rgba(66, 52, 124, 0.16);
+  background: radial-gradient(ellipse at 50% 0%, #e6deff 0%, transparent 58%), var(--background);
+}
+
+.game {
+  width: min(100%, 450px);
+  text-align: center;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  color: var(--x);
+  text-shadow: 0 0 10px var(--x);
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+h1 span {
+  color: var(--o);
+  text-shadow: 0 0 16px var(--o);
+}
+
+.subtitle {
+  margin: 10px 0 25px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.subtitle span {
+  padding: 0 4px;
+  color: var(--accent);
+}
+
+.game-card {
+  padding: clamp(18px, 6vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px var(--shadow), 0 0 30px rgba(153, 113, 255, 0.08);
+  text-align: left;
+}
+
+.mode-control {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mode-control[hidden] {
+  display: none;
+}
+
+.mode-control label {
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mode-control select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--cell);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.score {
+  display: grid;
+  gap: 4px;
+  padding: 12px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--cell);
+  text-align: center;
+}
+
+.score-label {
+  color: var(--muted);
+  font-size: clamp(0.6rem, 2.5vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.score strong {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.score-x strong, .cell.x {
+  color: var(--x);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--x), transparent 55%);
+}
+
+.score-o strong, .cell.o {
+  color: var(--o);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--o), transparent 55%);
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.status-label {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.status {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.players {
+  display: flex;
+  gap: 6px;
+}
+
+.players span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--cell);
+  font-weight: 800;
+}
+
+.player-x {
+  color: var(--x);
+}
+
+.player-o {
+  color: var(--o);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--cell);
+  font: inherit;
+  font-size: clamp(2.5rem, 12vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cell:not(:disabled):hover {
+  border-color: var(--accent);
+  background: var(--cell-hover);
+  transform: translateY(-2px);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x, .cell.o {
+  animation: mark-in 250ms ease-out;
+}
+
+.cell.winning {
+  border-color: var(--accent);
+  background: var(--win);
+  box-shadow: inset 0 0 20px rgba(155, 128, 255, 0.18), 0 0 12px rgba(155, 128, 255, 0.2);
+}
+
+@keyframes mark-in {
+  from { transform: scale(0.8); opacity: 0.3; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+button:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.restart {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: #6844d6;
+  box-shadow: 0 5px 20px rgba(129, 89, 255, 0.28);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.restart:hover {
+  background: #7956e5;
+}
+
+.restart:active {
+  transform: scale(0.98);
+}
+
+.footer {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
